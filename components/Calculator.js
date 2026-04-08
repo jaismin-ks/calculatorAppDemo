@@ -21,12 +21,10 @@ export default function Calculator() {
   return (
     <div style={styles.container}>
       <div style={styles.calculatorCard}>
-        {/* Display */}
         <div style={styles.display} data-cy="display">
           {display}
         </div>
 
-        {/* Buttons Grid */}
         <div style={styles.grid}>
           <button
             data-cy="btn-clear"
@@ -35,8 +33,13 @@ export default function Calculator() {
           >
             C
           </button>
-
-          {/* Operators */}
+          <button
+            data-cy="btn-e"
+            style={{ ...styles.button, ...styles.operatorBtn }}
+            onClick={() => handleClick("E")}
+          >
+            E
+          </button>
           <button
             data-cy="btn-div"
             style={{ ...styles.button, ...styles.operatorBtn }}
@@ -51,6 +54,10 @@ export default function Calculator() {
           >
             ×
           </button>
+
+          <button data-cy="btn-7" style={styles.button} onClick={() => handleClick("7")}>7</button>
+          <button data-cy="btn-8" style={styles.button} onClick={() => handleClick("8")}>8</button>
+          <button data-cy="btn-9" style={styles.button} onClick={() => handleClick("9")}>9</button>
           <button
             data-cy="btn-sub"
             style={{ ...styles.button, ...styles.operatorBtn }}
@@ -59,19 +66,9 @@ export default function Calculator() {
             -
           </button>
 
-          {/* Numbers */}
-          {[7, 8, 9, 4, 5, 6, 1, 2, 3, 0].map((num) => (
-            <button
-              key={num}
-              data-cy={`btn-${num}`}
-              style={styles.button}
-              onClick={() => handleClick(num.toString())}
-            >
-              {num}
-            </button>
-          ))}
-
-          {/* Add */}
+          <button data-cy="btn-4" style={styles.button} onClick={() => handleClick("4")}>4</button>
+          <button data-cy="btn-5" style={styles.button} onClick={() => handleClick("5")}>5</button>
+          <button data-cy="btn-6" style={styles.button} onClick={() => handleClick("6")}>6</button>
           <button
             data-cy="btn-add"
             style={{ ...styles.button, ...styles.operatorBtn }}
@@ -80,13 +77,23 @@ export default function Calculator() {
             +
           </button>
 
-          {/* Equals */}
+          <button data-cy="btn-1" style={styles.button} onClick={() => handleClick("1")}>1</button>
+          <button data-cy="btn-2" style={styles.button} onClick={() => handleClick("2")}>2</button>
+          <button data-cy="btn-3" style={styles.button} onClick={() => handleClick("3")}>3</button>
           <button
             data-cy="btn-equals"
-            style={{ ...styles.button, ...styles.equalsBtn }}
+            style={{ ...styles.button, ...styles.equalsBtn, gridRow: "span 2" }}
             onClick={handleEquals}
           >
             =
+          </button>
+
+          <button
+            data-cy="btn-0"
+            style={{ ...styles.button, gridColumn: "span 3" }}
+            onClick={() => handleClick("0")}
+          >
+            0
           </button>
         </div>
       </div>
@@ -145,7 +152,6 @@ const styles = {
     color: "white",
   },
   equalsBtn: {
-    gridColumn: "span 2",
     backgroundColor: "#007aff",
     color: "white",
   },
